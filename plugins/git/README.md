@@ -8,7 +8,7 @@ Codex 向けの Git / GitHub ワークフロー plugin です。
 - `git:japanese-text-style`
 - `git:pr-auto`
 - `git:pr-ci`
-- `git:pr-create`
+- `git:pr-create`: 未コミットの変更は推奨メッセージで確認なしにコミットし、Ready for review の PR を作成します。
 - `git:pr-explain`
 - `git:pr-fix`
 - `git:pr-review`
