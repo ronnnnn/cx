@@ -11,7 +11,7 @@ description: |
 ## 重要な原則
 
 1. **全工程ユーザー確認なし** - コミット、PR タイトル、description、ラベル選択、push、PR 作成を自動実行する
-2. **PR は ready for review として作成する** - `pr-create` の Draft 作成と異なり、`--draft` は付けない。既存 Draft PR がある場合は `gh pr ready` で ready 化する
+2. `pr-create` と同じく、PR は Ready for review で作成する。既存の Draft PR があれば `gh pr ready` でレビュー可能にする
 3. **PR タイトル・description の言語は対象リポジトリに従う** - 既存 PR やコミット履歴を確認し、リポジトリで使用されている言語に合わせる
 4. **日本語で記述する場合は `git:japanese-text-style` スキルに従う** - スペース、句読点、丸括弧のルールを適用する
 5. **PR タイトルとコミットメッセージは Conventional Commits に準拠する** - commitlint 設定があればそれを優先する

@@ -1,17 +1,17 @@
 ---
 name: pr-create
-description: 現在のブランチから Draft Pull Request を作成する。テンプレート準拠、ラベル自動選択を行う。
+description: 現在のブランチから Ready for review の PR を作成します。テンプレートに従い、ラベルを自動で選びます。
 ---
 
 # PR 作成ワークフロー
 
-現在のブランチから Draft Pull Request を作成する。
+未コミットの変更があれば、推奨度が最も高いメッセージを使い、確認なしでコミットします。現在のブランチから Ready for review の PR を作成します。
 
 ## 重要な原則
 
 1. **PR タイトル・description の言語は対象リポジトリに従う** - 既存の PR やコミット履歴を確認し、リポジトリで使用されている言語 (日本語/英語等) に合わせる
 2. **日本語で PR タイトル・description を書く場合は `japanese-text-style` スキルに従う** - スペース、句読点、括弧のルールを適用する
-3. **PR は常に Draft として作成する**
+3. PR は Ready for review で作成する。作成後の監視は行わない
 4. **PR タイトルは Conventional Commits に準拠する** - コミットが 1 つの場合はそのメッセージをそのまま使用し、2 つ以上の場合は履歴と差分から自前で生成する
 5. **PR テンプレートがある場合は必ず準拠する**
 6. **ラベルはリポジトリに存在するもののみ使用する**
@@ -28,7 +28,7 @@ update_plan({
     { step: "PR テンプレートの確認", status: "pending" },
     { step: "PR タイトルの生成", status: "pending" },
     { step: "ラベルの選択", status: "pending" },
-    { step: "Draft PR 作成", status: "pending" },
+    { step: "PR 作成", status: "pending" },
     { step: "完了報告", status: "pending" },
   ]
 })
@@ -57,24 +57,18 @@ git log origin/<base>..HEAD --oneline
 **確認事項:**
 
 - 未コミットの変更があるか (次のステップで対応)
-- リモートにプッシュ済みであること
-- ベースブランチとの差分があること
+- ベースブランチとの差分があるか (未コミットの変更も含む)
 
-未プッシュの場合は `git push -u origin <branch>` を実行する。
+### 2. 未コミットの変更を自動でコミットしてプッシュ
 
-### 2. 未コミット変更のコミット
+変更がなければコミットは省き、プッシュの要否だけを確認します。変更がある場合は、承認を求める `commit` スキルを呼び出さず、次の手順でコミットします。
 
-`git status` の結果から unstaged または staged の変更がある場合のみ実行する。変更がない場合はこのステップをスキップする。
+1. `git status --short --untracked-files=all` で、ステージング済み、未ステージング、未追跡のファイルを確認します。機密情報を含む可能性がある場合は、該当するパスを報告して処理を中止します。
+2. `git add -A` で変更をステージングします。`git diff --cached` が空なら、コミットを省きます。
+3. `git diff --cached`、`git log --oneline -5`、commitlint の設定を確認します。Conventional Commits 形式の候補を推奨順に最大 3 つ作成します。
+4. 推奨度が最も高いメッセージ (候補 1) を採用し、ユーザーの確認を待たずに `git commit` を実行します。フックが失敗した場合は、フックを無効にせず、原因を修正して再試行します。解決できなければ処理を中止します。
 
-**変更がある場合:** commit スキルを Skill ツールで呼び出す。
-
-```
-Skill({ skill: "commit" })
-```
-
-commit スキルがステージング、コミットメッセージ生成、ユーザー承認、コミット実行を行う。
-
-コミット完了後、未プッシュであれば `git push -u origin <branch>` を実行する。
+`git log origin/<base>..HEAD --oneline` が空なら、PR を作成せずに終了します。未プッシュのコミットがあれば `git push -u origin <branch>` を実行します。
 
 ### 3. PR テンプレートの確認
 
@@ -128,13 +122,12 @@ gh label list --json name,description
 
 存在しないラベルは使用しない。
 
-### 6. Draft PR 作成
+### 6. PR 作成
 
-Draft PR を作成する:
+Ready for review の PR を作成します。
 
 ```bash
 gh pr create \
-  --draft \
   --title "<タイトル>" \
   --body "<説明>" \
   --base <ベースブランチ> \
@@ -157,12 +150,12 @@ gh pr view --web
 **報告フォーマット:**
 
 ```
-## Draft PR 作成完了
+## PR 作成完了
 
 - **PR:** #<number>
 - **タイトル:** <タイトル>
 - **URL:** <url>
-- **状態:** Draft
+- **状態:** Ready for review
 
 ブラウザで PR を開きました。
 ```
@@ -173,7 +166,7 @@ gh pr view --web
 
 GitHub MCP ツールにフォールバックする:
 
-- `mcp__github__create_pull_request` で PR 作成 (draft: true)
+- `mcp__github__create_pull_request` で PR 作成 (`draft: false`)
 - `mcp__github__list_labels` でラベル取得
 
 ### 認証エラー
