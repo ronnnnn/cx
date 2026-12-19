@@ -52,18 +52,6 @@ PR のレビューコメントと CI 失敗を定期監視し、検出次第自�
 - `REPLIED_REVIEW_BODIES`: このセッションで返信投稿済みの review_id のリスト (👍 マーク失敗時に次サイクルで再検出されても返信を重複投稿しないための追跡。含まれる review_id は 👍 マークのみ再試行する)
 - `PR_UPDATES`: PR タイトル・description の更新回数
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に update_plan で残存タスクを確認し、存在する場合は全て `update_plan` で削除する。その後、`update_plan`で以下のタスクを登録する:
-
-```
-`update_plan`
-`update_plan`
-`update_plan`
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

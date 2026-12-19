@@ -8,9 +8,9 @@
 `spawn_agent`
 ```
 
-## B-2. タスクの作成と agent の起動
+## B-2. agent の起動
 
-各タスクに対して `update_plan` でタスクを登録し、`spawn_agent` を**単一メッセージ内で並列に起動**する。
+各タスクの `spawn_agent` を**単一メッセージ内で並列に起動**する。
 
 ```
 spawn_agent({

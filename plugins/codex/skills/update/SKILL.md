@@ -14,26 +14,6 @@ description: AGENTS.md を精査・最適化。冗長コンテンツ検出、必
 3. **肥大化を防止** - 目標 500-1,500 words、最大 3,000 words
 4. **ユーザー承認を得てから適用**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "AGENTS.md の読み込み", status: "pending" },
-    { step: "必須セクションの確認", status: "pending" },
-    { step: "冗長性の検出", status: "pending" },
-    { step: "最適化提案の作成", status: "pending" },
-    { step: "ユーザー承認", status: "pending" },
-    { step: "変更の適用", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 対象ファイルの決定

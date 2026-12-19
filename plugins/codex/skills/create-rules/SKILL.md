@@ -7,26 +7,6 @@ description: このスキルは、「ルールを作成」「create rules」「c
 
 プロジェクトのコード変更やコードベースを分析し、プロジェクト固有のベストプラクティスや規約を `AGENTS.md` ファイルとして抽出・保存する。
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "分析対象の特定", status: "pending" },
-    { step: "既存 AGENTS.md の確認", status: "pending" },
-    { step: "コード分析と規約抽出", status: "pending" },
-    { step: "配置先の設計", status: "pending" },
-    { step: "AGENTS.md の作成・更新", status: "pending" },
-    { step: "既存ガイダンスとの統合検討", status: "pending" },
-    { step: "結果の確認", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 処理フロー
 
 ### Step 1: 分析対象の特定

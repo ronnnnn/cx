@@ -20,33 +20,6 @@ PR のレビューコメントを確認し、必要な修正を行う。
 9. **レビューかどうかを判断してから返信する** - コメント・レビュー本文が、コードや PR への指摘・提案・質問を含むレビューかを最初に判定する。レビューでないもの (レビューを実行できなかった旨の bot 通知、指摘を含まないサマリー、指摘のない LGTM 等) には返信せず、対応済みマークのみ付ける (判定基準はステップ 3)
 10. **返信には対応内容と理由だけを簡潔に書く** - お礼 (「ご指摘ありがとうございます」等)、謝罪、「ご意見があればお知らせください」のような挨拶・定型句は書かない
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "PR の特定", status: "pending" },
-    { step: "未対応のレビューを取得", status: "pending" },
-    { step: "レビューコメントの分析とファクトチェック", status: "pending" },
-    { step: "修正計画の提示", status: "pending" },
-    { step: "コード修正の実行", status: "pending" },
-    { step: "変更のステージング", status: "pending" },
-    { step: "コミットメッセージの生成", status: "pending" },
-    { step: "コミット前の承認確認", status: "pending" },
-    { step: "コミットの実行", status: "pending" },
-    { step: "プッシュの実行", status: "pending" },
-    { step: "返信コメントの作成", status: "pending" },
-    { step: "返信・resolve の承認確認", status: "pending" },
-    { step: "返信の投稿・スレッド resolve", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

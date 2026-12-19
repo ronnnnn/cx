@@ -17,27 +17,6 @@ PR の変更を複数の AI でレビューし、指摘箇所に PR コメント
 6. **コメントの言語は対象リポジトリに従う** - 既存の PR やコメント履歴を確認
 7. **日本語でコメントを書く場合は `japanese-text-style` スキルに従う**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "PR の特定", status: "pending" },
-    { step: "PR 差分の取得", status: "pending" },
-    { step: "アプローチ判定", status: "pending" },
-    { step: "並列レビューの実行", status: "pending" },
-    { step: "コメント案の作成", status: "pending" },
-    { step: "ユーザー承認の取得", status: "pending" },
-    { step: "コメントの投稿", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

@@ -30,23 +30,6 @@ description: |
 - terraform に関する内容は terraform MCP (`mcp__terraform__*`) が最優先
 - Google Cloud に関する内容は google-developer-knowledge MCP (`mcp__google-developer-knowledge__*`) が最優先
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "調査対象の分類", status: "pending" },
-    { step: "subagent の起動", status: "pending" },
-    { step: "ソースからの情報取得", status: "pending" },
-    { step: "結果の構造化", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 調査手順
 
 ### 1. 調査対象の分類

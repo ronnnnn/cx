@@ -14,26 +14,6 @@ description: AGENTS.md を新規作成。プロジェクト分析、テンプレ
 3. **必須セクションを含める** - 日本語スタイリング、コード参照、技術調査優先順位
 4. **ユーザー承認を得てから書き込む**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "プロジェクト構造の分析", status: "pending" },
-    { step: "技術スタックの検出", status: "pending" },
-    { step: "既存 AGENTS.md の確認", status: "pending" },
-    { step: "テンプレート生成", status: "pending" },
-    { step: "ユーザー承認", status: "pending" },
-    { step: "ファイル書き込み", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 作成場所の決定
