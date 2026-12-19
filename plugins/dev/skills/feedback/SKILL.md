@@ -28,27 +28,6 @@ description: |
 - **デフォルトブランチ以外**: 分岐元 (merge-base) から現在のブランチまでの差分
 - **デフォルトブランチ**: staged + unstaged の差分
 
-## 作業開始前の準備
-
-指摘が 3 件以上、または検証に複数ファイルの確認が必要な場合は `update_plan` でステップを管理する。1〜2 件の単純な検証なら、タスク登録なしで直接進めてよい。
-
-タスク登録する場合は、現在の作業に合わせて `update_plan` 全体を更新し、不要な古いステップを残さない。
-
-```
-update_plan({
-  plan: [
-    { step: "フィードバックを取得して指摘単位に分割", status: "pending" },
-    { step: "現在のコンテキストと差分を収集", status: "pending" },
-    { step: "各指摘の妥当性・スコープ・方針整合性を判定", status: "pending" },
-    { step: "不明瞭な箇所を確認", status: "pending" },
-    { step: "修正対象の指摘を反映", status: "pending" },
-    { step: "検証して判定結果を報告", status: "pending" }
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. フィードバックの取得と分割

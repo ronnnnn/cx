@@ -7,27 +7,6 @@ description: このスキルは、「行動計画を作成」「create plan」�
 
 引数として渡された資料 (ファイル、URL、PR、設計書等) を分析し、アトミックな粒度のタスクに分解した行動計画を作成する。
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "資料の読み込みと分析", status: "pending" },
-    { step: "要件の明確化", status: "pending" },
-    { step: "出力先の確認", status: "pending" },
-    { step: "アトミックなタスクへの分解", status: "pending" },
-    { step: "依存関係の整理とフェーズ構成", status: "pending" },
-    { step: "行動計画の出力", status: "pending" },
-    { step: "レビューと修正", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 処理フロー
 
 ### Step 1: 資料の読み込みと分析

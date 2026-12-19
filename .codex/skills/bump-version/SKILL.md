@@ -30,25 +30,6 @@ cx リポジトリ内の plugin manifest version を更新する。Codex の pro
 
 引数は省略可能。省略時は git diff から target と bump level を推測する。
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "対象 plugin と version の特定", status: "pending" },
-    { step: "現在 version の確認", status: "pending" },
-    { step: "marketplace の確認", status: "pending" },
-    { step: "plugin manifest の更新", status: "pending" },
-    { step: "整形と JSON 検証", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 対象 plugin と version の特定

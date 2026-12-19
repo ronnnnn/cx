@@ -18,30 +18,6 @@ PR の CI が失敗した際に、原因を調査し修正を行う。
 6. **日本語でコミットメッセージを書く場合は `japanese-text-style` スキルに従う**
 7. **修正は CI を通すために必要な最小限に留める**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "PR の特定", status: "pending" },
-    { step: "CI 失敗の調査", status: "pending" },
-    { step: "分析結果の提示と修正方針の承認", status: "pending" },
-    { step: "コード修正の実行", status: "pending" },
-    { step: "修正の検証", status: "pending" },
-    { step: "変更のステージング", status: "pending" },
-    { step: "コミットメッセージの生成", status: "pending" },
-    { step: "コミット前の承認確認", status: "pending" },
-    { step: "コミットの実行", status: "pending" },
-    { step: "プッシュの実行", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

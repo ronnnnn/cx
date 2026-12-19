@@ -1,6 +1,6 @@
 {
   "name": "codex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AGENTS.md と再利用可能な local skill を管理する Codex 向け plugin です。",
   "skills": "./skills/",
   "interface": {

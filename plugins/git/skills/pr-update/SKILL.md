@@ -16,28 +16,6 @@ PR の description をコミット履歴に基づいて最新の状態に更新�
 5. **自動生成であることを示す記述は追加しない**
 6. **コミットメッセージをそのままコピーするのではなく、要約・整理する**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "PR の特定", status: "pending" },
-    { step: "現在の description を取得", status: "pending" },
-    { step: "コミット履歴の確認", status: "pending" },
-    { step: "変更内容の分析", status: "pending" },
-    { step: "PR テンプレートの確認", status: "pending" },
-    { step: "新しいタイトルと description の作成", status: "pending" },
-    { step: "更新内容の確認", status: "pending" },
-    { step: "PR の更新", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

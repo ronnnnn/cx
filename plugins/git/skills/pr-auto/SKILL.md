@@ -20,27 +20,6 @@ description: |
 8. **機密候補ファイルを検知したら中止する** - `.env`、`*.pem`、`credentials*`、`*secret*` などはコミットしない
 9. **open 後は `git:pr-watch` に監視を委譲する** - 監視ロジックを本スキル内に重複定義せず、既存の `pr-watch` 手順へ移行する
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "事前確認", status: "pending" },
-    { step: "未コミット変更の自動コミット", status: "pending" },
-    { step: "リモートへのプッシュ", status: "pending" },
-    { step: "PR テンプレートの確認", status: "pending" },
-    { step: "PR タイトル・description の生成", status: "pending" },
-    { step: "ラベルの選択", status: "pending" },
-    { step: "ready for review PR の作成", status: "pending" },
-    { step: "git:pr-watch への引き継ぎ", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 事前確認

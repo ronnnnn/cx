@@ -1,6 +1,6 @@
 {
   "name": "dev",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "コメント、計画、明示的な並列実行、HTML ドキュメント生成、フィードバック検証、ローカルレビューを支援する Codex 向け開発 plugin です。",
   "skills": "./skills/",
   "interface": {

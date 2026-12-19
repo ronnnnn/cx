@@ -20,26 +20,6 @@ Markdown より HTML を選ぶ理由は「情報密度」「視覚的明確さ�
 5. **モバイル対応** - `viewport` メタタグと CSS のレスポンシブ設計を必ず行う
 6. **アクセシビリティ** - 適切な `lang` 属性、コントラスト比、フォーカススタイル、ARIA を確保する
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "入力の取得と分析", status: "pending" },
-    { step: "カテゴリ判定", status: "pending" },
-    { step: "出力先の確認", status: "pending" },
-    { step: "コンテンツ構造化と多言語化", status: "pending" },
-    { step: "HTML 生成", status: "pending" },
-    { step: "セルフチェック", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 処理フロー
 
 ### Step 1: 入力の取得と分析

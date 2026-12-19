@@ -16,26 +16,6 @@ description: 全変更をステージングし、Conventional Commits 形式で�
 5. **pre-commit hook がある場合は、それに従う**
 6. **機密情報 (.env, credentials 等) がステージングされていないか確認**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "変更状態の確認", status: "pending" },
-    { step: "全変更のステージング", status: "pending" },
-    { step: "コミットメッセージ候補の生成", status: "pending" },
-    { step: "コミット前の承認確認", status: "pending" },
-    { step: "コミットの実行", status: "pending" },
-    { step: "プッシュの判定", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 変更状態の確認

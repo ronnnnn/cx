@@ -31,25 +31,6 @@ hoge/
 └── main/
 ```
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "対象ディレクトリの検証", status: "pending" },
-    { step: "現在のブランチ名を取得", status: "pending" },
-    { step: "未コミットの変更を確認", status: "pending" },
-    { step: "worktree 構成への変換", status: "pending" },
-    { step: "結果の確認", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 対象ディレクトリの検証

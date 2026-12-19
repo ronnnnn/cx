@@ -16,25 +16,6 @@ description: ローカルの変更 (staged/unstaged) をレビューし、指摘
 5. **最終結果のサマリを報告する**
 6. **自動修正は メインセッション のみが実行する** - 複数 agent 使用時も agent はファイル編集しない
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "ローカル差分の取得", status: "pending" },
-    { step: "アプローチ判定", status: "pending" },
-    { step: "並列レビューの実行", status: "pending" },
-    { step: "自動修正の実行", status: "pending" },
-    { step: "再レビュー", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. ローカル差分の取得

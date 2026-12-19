@@ -16,26 +16,6 @@ description: 現在のブランチから Ready for review の PR を作成しま
 5. **PR テンプレートがある場合は必ず準拠する**
 6. **ラベルはリポジトリに存在するもののみ使用する**
 
-## 作業開始前の準備
-
-**必須:** 作業開始時に `update_plan` で実行ステップを整理し、以下のステップを登録する:
-
-```
-update_plan({
-  plan: [
-    { step: "事前確認", status: "pending" },
-    { step: "未コミット変更のコミット", status: "pending" },
-    { step: "PR テンプレートの確認", status: "pending" },
-    { step: "PR タイトルの生成", status: "pending" },
-    { step: "ラベルの選択", status: "pending" },
-    { step: "PR 作成", status: "pending" },
-    { step: "完了報告", status: "pending" },
-  ]
-})
-```
-
-各ステップの開始時に `update_plan` で `in_progress` にし、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 1. 事前確認
